@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alien RPG 1e Talking Builder — Property of V.A.T.A.C.S.</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --fg: #FFFFFF;
+      --accent: #00FF66;
+      --active-text: #000000;
+      --card-bg: #050a07;
+      --danger: #ff4d4d;
+      --base-font: 20px;
+    }
+
+    body.theme-white {
+      --bg: #000000;
+      --fg: #FFFFFF;
+      --accent: #FFFFFF;
+      --active-text: #000000;
+      --card-bg: #0a0a0a;
+    }
+
+    body.theme-light {
+      --bg: #FFFFFF;
+      --fg: #000000;
+      --accent: #000000;
+      --active-text: #FFFFFF;
+      --card-bg: #f4f4f4;
+      --danger: #b30000;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-font);
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 16px 140px 16px;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.4;
+    }
+
+    header h1 {
+      margin: 0 0 4px 0;
+      color: var(--accent);
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    header p {
+      margin: 0 0 18px 0;
+      color: var(--fg);
+      font-size: 1.1rem;
+    }
+
+    .nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .nav-btn {
+      background-color: var(--bg);
+      color: var(--fg);
+      border: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 56px;
+      text-align: center;
+    }
+
+    .nav-btn:focus {
+      outline: 4px solid var(--fg);
+      outline-offset: 2px;
+    }
+
+    .nav-btn.active {
+      background-color: var(--accent);
+      color: var(--active-text);
+    }
+
+    .section-title {
+      color: var(--accent);
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 0 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+      padding: 14px;
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      background-color: var(--card-bg);
+    }
+
+    .group-heading {
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0 0 10px 0;
+    }
+
+    label {
+      display: block;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.1rem;
+      background-color: var(--bg);
+      color: var(--fg);
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 3px solid var(--fg);
+      outline-offset: 2px;
+    }
+
+    input:disabled,
+    select:disabled,
+    textarea:disabled {
+      opacity: 0.6;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .action-btn {
+      background-color: var(--bg);
+      color: var(--fg);
+      border: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 56px;
+    }
+
+    .action-btn.selected,
+    .action-btn.primary {
+      background-color: var(--accent);
+      color: var(--active-text);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .action-btn:focus {
+      outline: 3px solid var(--fg);
+      outline-offset: 2px;
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--accent);
+    }
+
+    .stepper-row:last-child {
+      border-bottom: none;
+    }
+
+    .stepper-label {
+      font-weight: 700;
+      font-size: 1.1rem;
+      flex: 1;
+    }
+
+    .stepper-sub {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .broken-alert {
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      min-width: 34px;
+      text-align: center;
+      color: var(--accent);
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .summary-box {
+      white-space: pre-wrap;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent);
+      line-height: 1.45;
+    }
+
+    .sheet-link-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      text-decoration: none;
+      background-color: var(--bg);
+      color: var(--fg);
+      border: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .sheet-link-btn span {
+      display: block;
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    .sheet-link-btn:focus {
+      outline: 4px solid var(--fg);
+      outline-offset: 2px;
+    }
+
+    .legal-note {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-top: 14px;
+      border-top: 1px solid var(--accent);
+      padding-top: 10px;
+    }
+
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--bg);
+      border-top: 3px solid var(--accent);
+      padding: 8px 12px 10px 12px;
+      z-index: 100;
+    }
+
+    .status-bar {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--fg);
+      margin: 0 0 8px 0;
+      min-height: 1.4em;
+    }
+
+    .dock-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .dock-btn {
+      background-color: var(--bg);
+      color: var(--fg);
+      border: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 8px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 54px;
+    }
+
+    .dock-btn:focus {
+      outline: 3px solid var(--fg);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Alien RPG 1e Talking Builder</h1>
+    <p>Property of V.A.T.A.C.S.</p>
+  </header>
+
+  <nav class="nav-grid" aria-label="Builder Steps">
+    <button type="button" class="nav-btn active" onclick="goToStep(0)">1 Career</button>
+    <button type="button" class="nav-btn" onclick="goToStep(1)">2 Stats</button>
+    <button type="button" class="nav-btn" onclick="goToStep(2)">3 Skills</button>
+    <button type="button" class="nav-btn" onclick="goToStep(3)">4 Talents</button>
+    <button type="button" class="nav-btn" onclick="goToStep(4)">5 Gear</button>
+    <button type="button" class="nav-btn" onclick="goToStep(5)">6 Persona</button>
+    <button type="button" class="nav-btn" onclick="goToStep(6)">Play</button>
+    <button type="button" class="nav-btn" onclick="goToStep(7)">Settings</button>
+    <button type="button" class="nav-btn" onclick="goToStep(8)">9 Other Sheets</button>
+  </nav>
+
+  <main>
+    <h2 id="sectionHeading" class="section-title">Name, Type, and Career</h2>
+
+    <!-- STEP 1: CAREER & TYPE -->
+    <section id="step-0" class="step-panel active">
+      <div class="field-group">
+        <label for="charName">Character Name</label>
+        <input type="text" id="charName" placeholder="Enter character name" onchange="updateField('name', this.value, 'Name set to ' + this.value)" />
+      </div>
+
+      <div class="field-group">
+        <label>Character Type (Core Rulebook)</label>
+        <div class="btn-row" role="group" aria-label="Character Type">
+          <button type="button" class="action-btn selected" id="typeHumanBtn" onclick="setType('Human')">Human</button>
+          <button type="button" class="action-btn" id="typeAndroidBtn" onclick="setType('Android')">Android</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="careerSelect">Career (Select from your book)</label>
+        <select id="careerSelect" onchange="setCareer(this.value)">
+          <option value="Colonial Marine">Colonial Marine (Core)</option>
+          <option value="Colonial Marshal">Colonial Marshal (Core)</option>
+          <option value="Company Agent">Company Agent (Core)</option>
+          <option value="Kid">Kid (Core)</option>
+          <option value="Medic">Medic (Core)</option>
+          <option value="Officer">Officer (Core)</option>
+          <option value="Pilot">Pilot (Core)</option>
+          <option value="Roughneck">Roughneck (Core)</option>
+          <option value="Scientist">Scientist (Core)</option>
+          <option value="Entertainer">Entertainer (Building Better Worlds)</option>
+          <option value="Wildcatter">Wildcatter (Building Better Worlds)</option>
+          <option value="Custom">Custom / Other Career</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="specialtyNote">MOS / Specialty / Campaign Module Note (Optional)</label>
+        <input type="text" id="specialtyNote" placeholder="e.g., Rifleman, Smartgunner, Frontier Colonist" onchange="updateField('specialty', this.value, 'Specialty updated')" />
+      </div>
+    </section>
+
+    <!-- STEP 2: STATS -->
+    <section id="step-1" class="step-panel">
+      <div class="field-group">
+        <h3 class="group-heading">Core Attributes</h3>
+        <div id="attributesList"></div>
+      </div>
+      <div class="field-group">
+        <h3 class="group-heading">Health, Stress &amp; Radiation</h3>
+        <div id="trackersList"></div>
+      </div>
+      <div class="field-group">
+        <h3 class="group-heading">Experience &amp; Story Points</h3>
+        <div id="xpList"></div>
+      </div>
+    </section>
+
+    <!-- STEP 3: SKILLS -->
+    <section id="step-2" class="step-panel">
+      <div class="field-group">
+        <p style="margin-top:0;">Adjust skill ranks (0–5). Total dice pool equals Attribute + Skill.</p>
+        <div id="skillsList"></div>
+      </div>
+    </section>
+
+    <!-- STEP 4: TALENTS -->
+    <section id="step-3" class="step-panel">
+      <div class="field-group">
+        <label for="talentNameInput">Talent Name (from your rulebook)</label>
+        <input type="text" id="talentNameInput" placeholder="Enter talent name" />
+        <label for="talentNoteInput" style="margin-top:12px;">Personal Rule Reminder / Page Reference</label>
+        <input type="text" id="talentNoteInput" placeholder="e.g., Core p. 72 — +2 bonus on..." />
+        <div class="btn-row" style="margin-top:14px;">
+          <button type="button" class="action-btn primary" onclick="addTalent()">Add Talent</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <div id="talentsContainer">No talents added yet.</div>
+      </div>
+    </section>
+
+    <!-- STEP 5: GEAR -->
+    <section id="step-4" class="step-panel">
+      <div class="field-group">
+        <div id="encumbranceSummary" style="font-weight:800; color:var(--accent); font-size:1.2rem; margin-bottom:12px;">Encumbrance: 0 / 6</div>
+        <label for="gearNameInput">Item / Weapon / Armor Name</label>
+        <input type="text" id="gearNameInput" placeholder="Enter item name" />
+        <label for="gearWeightInput" style="margin-top:12px;">Weight</label>
+        <select id="gearWeightInput">
+          <option value="0">0 (Tiny Item)</option>
+          <option value="0.5">0.5 (Light)</option>
+          <option value="1" selected>1 (Standard)</option>
+          <option value="2">2 (Heavy)</option>
+        </select>
+        <label for="gearNoteInput" style="margin-top:12px;">Stats / Bonus / Ammo Note (from your book)</label>
+        <input type="text" id="gearNoteInput" placeholder="e.g., Bonus +1, Damage 2, Medium Range" />
+        <div class="btn-row" style="margin-top:14px;">
+          <button type="button" class="action-btn primary" onclick="addGear()">Add Item</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <div id="gearContainer">No gear added yet.</div>
+      </div>
+    </section>
+
+    <!-- STEP 6: PERSONA -->
+    <section id="step-5" class="step-panel">
+      <div class="field-group">
+        <label for="agendaInput">Personal Agenda</label>
+        <textarea id="agendaInput" rows="2" placeholder="Enter personal agenda" onchange="updateField('agenda', this.value, 'Personal agenda saved')"></textarea>
+
+        <label for="buddyInput" style="margin-top:12px;">Buddy</label>
+        <input type="text" id="buddyInput" placeholder="Character name" onchange="updateField('buddy', this.value, 'Buddy saved')" />
+
+        <label for="rivalInput" style="margin-top:12px;">Rival</label>
+        <input type="text" id="rivalInput" placeholder="Character name" onchange="updateField('rival', this.value, 'Rival saved')" />
+
+        <label for="sigItemInput" style="margin-top:12px;">Signature Item</label>
+        <input type="text" id="sigItemInput" placeholder="Enter signature item" onchange="updateField('signatureItem', this.value, 'Signature item saved')" />
+      </div>
+    </section>
+
+    <!-- STEP 7: PLAY & DICE ROLLER -->
+    <section id="step-6" class="step-panel">
+      <div class="field-group">
+        <h3 class="group-heading">Active Health, Stress &amp; Status</h3>
+        <div id="playTrackersList"></div>
+      </div>
+
+      <div class="field-group">
+        <h3 class="group-heading">Critical Injuries</h3>
+        <label for="critInput">Add Critical Injury (from your rulebook table)</label>
+        <input type="text" id="critInput" placeholder="e.g., #31 Broken ribs — effect &amp; recovery" />
+        <div class="btn-row" style="margin-top:10px;">
+          <button type="button" class="action-btn primary" onclick="addCriticalInjury()">Add Injury</button>
+        </div>
+        <div id="critContainer" style="margin-top:10px;">No critical injuries.</div>
+      </div>
+
+      <div class="field-group">
+        <h3 class="group-heading">Consumables (Supply Trackers)</h3>
+        <div id="consumablesList"></div>
+      </div>
+
+      <div class="field-group">
+        <h3 class="group-heading">Dice Pool Roller</h3>
+        <label for="rollSkillSelect">Quick-Load Skill Pool (Optional)</label>
+        <select id="rollSkillSelect" onchange="applySkillToRoller(this.value)">
+          <option value="">-- Custom Dice Count --</option>
+        </select>
+
+        <div class="stepper-row" style="margin-top:10px;">
+          <span class="stepper-label">Base Dice</span>
+          <div class="stepper-controls">
+            <button type="button" class="action-btn" aria-label="Decrease Base Dice" onclick="adjustRoller('base', -1)">-</button>
+            <span id="rollerBaseVal" class="step-val">4</span>
+            <button type="button" class="action-btn" aria-label="Increase Base Dice" onclick="adjustRoller('base', 1)">+</button>
+          </div>
+        </div>
+
+        <div class="stepper-row">
+          <span class="stepper-label">Stress Dice</span>
+          <div class="stepper-controls">
+            <button type="button" class="action-btn" aria-label="Decrease Stress Dice" onclick="adjustRoller('stress', -1)">-</button>
+            <span id="rollerStressVal" class="step-val">0</span>
+            <button type="button" class="action-btn" aria-label="Increase Stress Dice" onclick="adjustRoller('stress', 1)">+</button>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:14px;">
+          <button type="button" class="action-btn primary" onclick="rollAlienDice(false)">Roll Dice</button>
+          <button type="button" class="action-btn" id="pushRollBtn" onclick="rollAlienDice(true)" disabled>Push Roll (+1 Stress)</button>
+          <button type="button" class="action-btn" onclick="rollPanic()">Roll Panic (1d6 + Stress)</button>
+        </div>
+
+        <div id="diceResultBox" class="result-box" aria-live="polite">No dice rolled yet.</div>
+      </div>
+
+      <div class="field-group">
+        <h3 class="group-heading">Spoken Sheet Summary</h3>
+        <div class="btn-row">
+          <button type="button" class="action-btn primary" onclick="readFullSummary()">Read Character Summary</button>
+          <button type="button" class="action-btn" onclick="readSkillsSummary()">Read Skill Pools</button>
+        </div>
+        <div id="summaryPreview" class="summary-box"></div>
+      </div>
+    </section>
+
+    <!-- STEP 8: SETTINGS (DISPLAY & VOICE) -->
+    <section id="step-7" class="step-panel">
+      <div class="field-group">
+        <div class="btn-row">
+          <button type="button" class="action-btn" onclick="changeTextSize(2)">Bigger text</button>
+          <button type="button" class="action-btn" onclick="changeTextSize(-2)">Smaller text</button>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px; flex-direction:column;">
+          <button type="button" class="action-btn selected" id="themeGreenBtn" onclick="setTheme('green')">Green on black</button>
+          <button type="button" class="action-btn" id="themeWhiteBtn" onclick="setTheme('white')">White on black</button>
+          <button type="button" class="action-btn" id="themeLightBtn" onclick="setTheme('light')">Dark on white</button>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px;">
+          <button type="button" class="action-btn" id="autoSpeakBtn" onclick="toggleAutoSpeak()">Voice: On</button>
+          <button type="button" class="action-btn" onclick="adjustSpeechRate(0.15)">Faster speech</button>
+          <button type="button" class="action-btn" onclick="adjustSpeechRate(-0.15)">Slower speech</button>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px;">
+          <button type="button" class="action-btn" id="lockStatsBtn" onclick="toggleStatsLock()">Base Stats: Unlocked</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Save, Export &amp; Reset</label>
+        <div class="btn-row">
+          <button type="button" class="action-btn" onclick="exportCharacter()">Download JSON</button>
+          <label class="action-btn" style="display:inline-flex; align-items:center; margin:0; cursor:pointer;">
+            Load JSON
+            <input type="file" accept=".json" onchange="importCharacter(event)" style="display:none;" />
+          </label>
+          <button type="button" class="action-btn" onclick="resetCharacter()">Reset Sheet</button>
+        </div>
+        <p class="legal-note">
+          Unofficial accessibility utility by V.A.T.A.C.S. Bring your own Alien RPG 1st Edition rulebooks. Not affiliated with or endorsed by Free League Publishing or 20th Century Studios.
+        </p>
+      </div>
+    </section>
+
+    <!-- STEP 9: OTHER SHEETS -->
+    <section id="step-8" class="step-panel">
+      <div class="field-group">
+        <p style="margin-top:0;">Jump to other V.A.T.A.C.S. accessible character builders or return to GitHub:</p>
+        <div id="otherSheetsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-dock">
+    <div id="statusBar" class="status-bar" role="status" aria-live="polite">Ready.</div>
+    <div class="dock-grid">
+      <button type="button" class="dock-btn" onclick="repeatLast()">Repeat</button>
+      <button type="button" class="dock-btn" onclick="stopVoice()">Stop voice</button>
+      <button type="button" class="dock-btn" onclick="undoLast()">Undo</button>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================
+    // 1. OTHER SHEETS DIRECTORY (Add future GitHub repos here)
+    // =========================================================
+    const OTHER_SHEETS = [
+      {
+        title: "WFRP 4e Talking Builder",
+        subtitle: "Warhammer Fantasy Roleplay 4th Edition Accessible Builder",
+        url: "https://vatacs.github.io/wfrp4e-accessible-builder/"
+      },
+      {
+        title: "V.A.T.A.C.S. GitHub Home",
+        subtitle: "View all repositories and project updates on GitHub",
+        url: "https://github.com/VATACS"
+      }
+    ];
+
+    const STEP_HEADERS = [
+      "Name, Type, and Career",
+      "Attributes and Status",
+      "Skills",
+      "Talents",
+      "Gear and Encumbrance",
+      "Persona and Relationships",
+      "Play, Health, and Dice",
+      "Display and voice",
+      "Other V.A.T.A.C.S. Sheets"
+    ];
+
+    const SKILLS_CONFIG = [
+      { id: "heavyMachinery", name: "Heavy Machinery", attr: "strength" },
+      { id: "stamina", name: "Stamina", attr: "strength" },
+      { id: "closeCombat", name: "Close Combat", attr: "strength" },
+      { id: "mobility", name: "Mobility", attr: "agility" },
+      { id: "piloting", name: "Piloting", attr: "agility" },
+      { id: "rangedCombat", name: "Ranged Combat", attr: "agility" },
+      { id: "observation", name: "Observation", attr: "wits" },
+      { id: "comtech", name: "Comtech", attr: "wits" },
+      { id: "survival", name: "Survival", attr: "wits" },
+      { id: "command", name: "Command", attr: "empathy" },
+      { id: "manipulation", name: "Manipulation", attr: "empathy" },
+      { id: "medicalAid", name: "Medical Aid", attr: "empathy" }
+    ];
+
+    // Original accessible mechanical summaries for Panic Roll outcomes (1-15+)
+    const PANIC_EFFECTS = {
+      6:  "Keep Cool. You stay in control with no panic effect.",
+      7:  "Nervous Twitch. Your stress rises by 1, and nearby allies also gain 1 Stress.",
+      8:  "Tremble. Your stress rises by 1, and Agility skill rolls suffer a minus 2 penalty until panic ends.",
+      9:  "Drop Item. Your stress rises by 1, and you drop a weapon or item you are holding.",
+      10: "Freeze. Your stress rises by 1, and you lose your next slow action while frozen in place.",
+      11: "Seek Cover. You must use your next action to move away from danger and find cover, gaining 1 Stress.",
+      12: "Scream. You scream aloud for one round, losing your next slow action, and every friendly character who hears you makes a Panic Roll.",
+      13: "Flee. You must flee to a safe place as fast as possible and cannot attack or attempt anything else.",
+      14: "Berserk. You must immediately attack the nearest person or creature until it is broken or you are stopped.",
+      15: "Catatonic. You collapse to the floor, unable to speak, move, or react to anything around you."
+    };
+
+    function getPanicSummary(total) {
+      if (total <= 6) return PANIC_EFFECTS[6];
+      if (total >= 15) return PANIC_EFFECTS[15];
+      return PANIC_EFFECTS[total];
+    }
+
+    // =========================================================
+    // 2. STATE & UNDO HISTORY
+    // =========================================================
+    const DEFAULT_STATE = {
+      name: "",
+      type: "Human",
+      career: "Colonial Marine",
+      specialty: "",
+      attributes: { strength: 3, agility: 3, wits: 3, empathy: 3 },
+      maxHealthBonus: 0,
+      health: 3,
+      stress: 0,
+      radiation: 0,
+      xp: 0,
+      storyPoints: 0,
+      consumables: { air: 4, power: 4, food: 4, water: 4 },
+      criticalInjuries: [],
+      skills: {
+        heavyMachinery: 0, stamina: 0, closeCombat: 0,
+        mobility: 0, piloting: 0, rangedCombat: 0,
+        observation: 0, comtech: 0, survival: 0,
+        command: 0, manipulation: 0, medicalAid: 0
+      },
+      talents: [],
+      gear: [],
+      agenda: "",
+      buddy: "",
+      rival: "",
+      signatureItem: ""
+    };
+
+    let state = loadSavedState();
+    let historyStack = [];
+    let lastSpokenText = "Ready.";
+    let autoSpeak = true;
+    let speechRate = 1.0;
+    let baseFontSize = 20;
+    let currentTheme = "green";
+    let statsLocked = false;
+    let rollerState = { base: 4, stress: 0, lastBaseResults: [], lastStressResults: [] };
+
+    function getMaxHealth() {
+      return Math.max(1, state.attributes.strength + (state.maxHealthBonus || 0));
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem("vatacs_alien1e_state");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+          merged.attributes = Object.assign({}, DEFAULT_STATE.attributes, parsed.attributes || {});
+          merged.consumables = Object.assign({}, DEFAULT_STATE.consumables, parsed.consumables || {});
+          merged.skills = Object.assign({}, DEFAULT_STATE.skills, parsed.skills || {});
+          return merged;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("vatacs_alien1e_state", JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function pushUndo() {
+      historyStack.push(JSON.stringify(state));
+      if (historyStack.length > 30) historyStack.shift();
+    }
+
+    function undoLast() {
+      if (historyStack.length === 0) {
+        announce("Nothing to undo.");
+        return;
+      }
+      state = JSON.parse(historyStack.pop());
+      rollerState.stress = state.stress;
+      saveState();
+      renderAll();
+      announce("Last change undone.");
+    }
+
+    // =========================================================
+    // 3. DISPLAY, SPEECH & ACCESSIBILITY
+    // =========================================================
+    function speak(text) {
+      lastSpokenText = text;
+      const bar = document.getElementById("statusBar");
+      if (bar) bar.textContent = text;
+      if (!autoSpeak) return;
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.rate = speechRate;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (e) {}
+    }
+
+    function announce(text) {
+      speak(text);
+    }
+
+    function repeatLast() {
+      const prevAuto = autoSpeak;
+      autoSpeak = true;
+      speak(lastSpokenText);
+      autoSpeak = prevAuto;
+    }
+
+    function stopVoice() {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+      document.getElementById("statusBar").textContent = "Voice stopped.";
+    }
+
+    function changeTextSize(delta) {
+      baseFontSize = Math.min(34, Math.max(14, baseFontSize + delta));
+      document.documentElement.style.setProperty("--base-font", baseFontSize + "px");
+      announce(delta > 0 ? "Text bigger." : "Text smaller.");
+    }
+
+    function setTheme(theme) {
+      currentTheme = theme;
+      document.body.classList.remove("theme-white", "theme-light");
+      if (theme === "white") document.body.classList.add("theme-white");
+      if (theme === "light") document.body.classList.add("theme-light");
+
+      document.getElementById("themeGreenBtn").classList.toggle("selected", theme === "green");
+      document.getElementById("themeWhiteBtn").classList.toggle("selected", theme === "white");
+      document.getElementById("themeLightBtn").classList.toggle("selected", theme === "light");
+      announce("Colours changed.");
+    }
+
+    function toggleAutoSpeak() {
+      autoSpeak = !autoSpeak;
+      const btn = document.getElementById("autoSpeakBtn");
+      btn.textContent = autoSpeak ? "Voice: On" : "Voice: Off";
+      if (autoSpeak) {
+        speak("Voice on.");
+      } else {
+        try {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        } catch (e) {}
+        document.getElementById("statusBar").textContent = "Voice off.";
+      }
+    }
+
+    function adjustSpeechRate(delta) {
+      speechRate = Math.min(2.0, Math.max(0.5, Math.round((speechRate + delta) * 100) / 100));
+      announce(delta > 0 ? "Speech faster." : "Speech slower.");
+    }
+
+    function toggleStatsLock() {
+      statsLocked = !statsLocked;
+      const btn = document.getElementById("lockStatsBtn");
+      btn.textContent = statsLocked ? "Base Stats: Locked" : "Base Stats: Unlocked";
+      btn.classList.toggle("selected", statsLocked);
+      renderStep2();
+      renderStep3();
+      announce(statsLocked ? "Base attributes and skills locked." : "Base attributes and skills unlocked.");
+    }
+
+    // =========================================================
+    // 4. NAVIGATION
+    // =========================================================
+    function goToStep(index) {
+      document.querySelectorAll(".nav-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === index);
+        btn.setAttribute("aria-current", idx === index ? "step" : "false");
+      });
+      document.querySelectorAll(".step-panel").forEach((panel, idx) => {
+        panel.classList.toggle("active", idx === index);
+      });
+      document.getElementById("sectionHeading").textContent = STEP_HEADERS[index];
+      if (index === 6) {
+        renderPlayTab();
+        updateSummaryPreview();
+      }
+      announce("Step " + (index + 1) + ": " + STEP_HEADERS[index]);
+    }
+
+    // =========================================================
+    // 5. CHARACTER UPDATES
+    // =========================================================
+    function updateField(key, val, msg) {
+      pushUndo();
+      state[key] = val;
+      saveState();
+      announce(msg);
+    }
+
+    function setType(type) {
+      pushUndo();
+      state.type = type;
+      if (type === "Android") {
+        state.stress = 0;
+        rollerState.stress = 0;
+        updateRollerDisplay();
+      }
+      saveState();
+      renderStep1();
+      renderStep2();
+      renderPlayTab();
+      announce(type === "Android"
+        ? "Character type set to Android. Stress set to 0."
+        : "Character type set to Human.");
+    }
+
+    function setCareer(career) {
+      pushUndo();
+      state.career = career;
+      saveState();
+      announce("Career set to " + career);
+    }
+
+    function adjustAttr(attr, delta) {
+      if (statsLocked) {
+        announce("Base stats are locked. Unlock in Settings to edit.");
+        return;
+      }
+      const next = state.attributes[attr] + delta;
+      if (next < 1 || next > 8) {
+        announce("Attribute limit reached.");
+        return;
+      }
+      pushUndo();
+      const oldMax = getMaxHealth();
+      state.attributes[attr] = next;
+      if (attr === "strength" && state.health === oldMax) {
+        state.health = getMaxHealth();
+      }
+      saveState();
+      renderStep2();
+      renderStep3();
+      renderStep5();
+      renderPlayTab();
+      renderRollerSkillDropdown();
+      const label = attr.charAt(0).toUpperCase() + attr.slice(1);
+      announce(`${label} is now ${next}.`);
+    }
+
+    function adjustMaxHealthBonus(delta) {
+      if (statsLocked) {
+        announce("Base stats are locked. Unlock in Settings to edit.");
+        return;
+      }
+      const next = (state.maxHealthBonus || 0) + delta;
+      if (next < -2 || next > 6) return;
+      pushUndo();
+      const oldMax = getMaxHealth();
+      state.maxHealthBonus = next;
+      if (state.health === oldMax) {
+        state.health = getMaxHealth();
+      }
+      saveState();
+      renderStep2();
+      renderPlayTab();
+      announce(`Max Health is now ${getMaxHealth()}.`);
+    }
+
+    function adjustTracker(key, delta) {
+      if (key === "stress" && state.type === "Android") {
+        announce("Androids do not accumulate Stress.");
+        return;
+      }
+      const maxVal = key === "health" ? getMaxHealth() : 20;
+      const next = state[key] + delta;
+      if (next < 0 || next > maxVal) {
+        if (key === "health" && next > maxVal) {
+          announce(`Health is already at maximum ${maxVal}.`);
+        }
+        return;
+      }
+      pushUndo();
+      state[key] = next;
+      if (key === "stress") {
+        rollerState.stress = next;
+        updateRollerDisplay();
+      }
+      saveState();
+      renderStep2();
+      renderPlayTab();
+      updateSummaryPreview();
+
+      if (key === "health" && next === 0) {
+        announce("Health is 0! You are BROKEN! Roll on the Critical Injuries table in your rulebook.");
+      } else if (key === "health") {
+        announce(`Health is now ${next} of ${maxVal}.`);
+      } else {
+        const label = key.charAt(0).toUpperCase() + key.slice(1);
+        announce(`${label} is now ${next}.`);
+      }
+    }
+
+    function adjustCounter(key, delta) {
+      const next = (state[key] || 0) + delta;
+      if (next < 0 || next > 99) return;
+      pushUndo();
+      state[key] = next;
+      saveState();
+      renderStep2();
+      const label = key === "xp" ? "Experience Points" : "Story Points";
+      announce(`${label} set to ${next}.`);
+    }
+
+    function adjustConsumable(kind, delta) {
+      const next = (state.consumables[kind] || 0) + delta;
+      if (next < 0 || next > 12) return;
+      pushUndo();
+      state.consumables[kind] = next;
+      saveState();
+      renderPlayTab();
+      const label = kind.charAt(0).toUpperCase() + kind.slice(1);
+      announce(next === 0 ? `${label} supply depleted to 0!` : `${label} supply is now ${next}.`);
+    }
+
+    function addCriticalInjury() {
+      const input = document.getElementById("critInput");
+      const text = input.value.trim();
+      if (!text) {
+        announce("Please enter a critical injury first.");
+        return;
+      }
+      pushUndo();
+      state.criticalInjuries.push(text);
+      input.value = "";
+      saveState();
+      renderPlayTab();
+      announce("Added critical injury: " + text);
+    }
+
+    function removeCriticalInjury(index) {
+      pushUndo();
+      const removed = state.criticalInjuries.splice(index, 1)[0];
+      saveState();
+      renderPlayTab();
+      announce("Healed critical injury: " + removed);
+    }
+
+    function adjustSkill(skillId, delta) {
+      if (statsLocked) {
+        announce("Base skills are locked. Unlock in Settings to edit.");
+        return;
+      }
+      const next = state.skills[skillId] + delta;
+      if (next < 0 || next > 5) {
+        announce("Skill range is 0 to 5.");
+        return;
+      }
+      pushUndo();
+      state.skills[skillId] = next;
+      saveState();
+      renderStep3();
+      renderRollerSkillDropdown();
+      const cfg = SKILLS_CONFIG.find(s => s.id === skillId);
+      const pool = state.attributes[cfg.attr] + next;
+      announce(`${cfg.name} rank ${next}. Total dice pool ${pool}.`);
+    }
+
+    function addTalent() {
+      const nameEl = document.getElementById("talentNameInput");
+      const noteEl = document.getElementById("talentNoteInput");
+      const name = nameEl.value.trim();
+      if (!name) {
+        announce("Please enter a talent name first.");
+        return;
+      }
+      pushUndo();
+      state.talents.push({ name: name, note: noteEl.value.trim() });
+      nameEl.value = "";
+      noteEl.value = "";
+      saveState();
+      renderStep4();
+      announce("Added talent " + name);
+    }
+
+    function removeTalent(index) {
+      pushUndo();
+      const removed = state.talents.splice(index, 1)[0];
+      saveState();
+      renderStep4();
+      announce("Removed talent " + removed.name);
+    }
+
+    function addGear() {
+      const nameEl = document.getElementById("gearNameInput");
+      const weightEl = document.getElementById("gearWeightInput");
+      const noteEl = document.getElementById("gearNoteInput");
+      const name = nameEl.value.trim();
+      if (!name) {
+        announce("Please enter an item name first.");
+        return;
+      }
+      pushUndo();
+      state.gear.push({
+        name: name,
+        weight: parseFloat(weightEl.value),
+        note: noteEl.value.trim()
+      });
+      nameEl.value = "";
+      noteEl.value = "";
+      saveState();
+      renderStep5();
+      announce("Added " + name + " to gear.");
+    }
+
+    function removeGear(index) {
+      pushUndo();
+      const removed = state.gear.splice(index, 1)[0];
+      saveState();
+      renderStep5();
+      announce("Removed " + removed.name);
+    }
+
+    // =========================================================
+    // 6. DICE ROLLER & SUMMARY
+    // =========================================================
+    function adjustRoller(kind, delta) {
+      const next = rollerState[kind] + delta;
+      if (next < 0 || next > 20) return;
+      rollerState[kind] = next;
+      updateRollerDisplay();
+      announce(`${kind === "base" ? "Base" : "Stress"} dice set to ${next}`);
+    }
+
+    function updateRollerDisplay() {
+      document.getElementById("rollerBaseVal").textContent = rollerState.base;
+      document.getElementById("rollerStressVal").textContent = rollerState.stress;
+    }
+
+    function applySkillToRoller(skillId) {
+      if (!skillId) return;
+      const cfg = SKILLS_CONFIG.find(s => s.id === skillId);
+      const pool = state.attributes[cfg.attr] + state.skills[skillId];
+      rollerState.base = pool;
+      rollerState.stress = state.type === "Android" ? 0 : state.stress;
+      updateRollerDisplay();
+      announce(`${cfg.name} loaded: ${rollerState.base} base dice and ${rollerState.stress} stress dice.`);
+    }
+
+    function rollAlienDice(isPush) {
+      if (isPush) {
+        if (state.type === "Android") {
+          announce("Androids cannot push rolls.");
+          return;
+        }
+        pushUndo();
+        state.stress += 1;
+        rollerState.stress = state.stress;
+        saveState();
+        renderStep2();
+        renderPlayTab();
+        updateRollerDisplay();
+      }
+
+      let baseResults = [];
+      let stressResults = [];
+
+      if (!isPush) {
+        for (let i = 0; i < rollerState.base; i++) {
+          baseResults.push(Math.floor(Math.random() * 6) + 1);
+        }
+        for (let i = 0; i < rollerState.stress; i++) {
+          stressResults.push(Math.floor(Math.random() * 6) + 1);
+        }
+      } else {
+        baseResults = rollerState.lastBaseResults.map(v => v === 6 ? 6 : Math.floor(Math.random() * 6) + 1);
+        stressResults = rollerState.lastStressResults.map(v => v === 6 ? 6 : Math.floor(Math.random() * 6) + 1);
+        stressResults.push(Math.floor(Math.random() * 6) + 1);
+      }
+
+      rollerState.lastBaseResults = baseResults;
+      rollerState.lastStressResults = stressResults;
+
+      const sixes = baseResults.filter(v => v === 6).length + stressResults.filter(v => v === 6).length;
+      const stressOnes = stressResults.filter(v => v === 1).length;
+
+      const canPush = !isPush && state.type !== "Android" && stressOnes === 0;
+      document.getElementById("pushRollBtn").disabled = !canPush;
+
+      let msg = `${isPush ? "Pushed roll: " : "Rolled: "}${sixes} ${sixes === 1 ? "success" : "successes"}.`;
+      if (stressOnes > 0) {
+        msg += ` Warning! ${stressOnes} Facehugger rolled on Stress Dice! Tap Roll Panic now!`;
+      }
+      msg += ` Base dice: ${baseResults.join(", ") || "none"}. Stress dice: ${stressResults.join(", ") || "none"}.`;
+
+      document.getElementById("diceResultBox").textContent = msg;
+      announce(msg);
+    }
+
+    function rollPanic() {
+      if (state.type === "Android") {
+        const androidMsg = "Androids do not make Panic Rolls.";
+        document.getElementById("diceResultBox").textContent = androidMsg;
+        announce(androidMsg);
+        return;
+      }
+      const die = Math.floor(Math.random() * 6) + 1;
+      const total = die + state.stress;
+      const effectText = getPanicSummary(total);
+      const msg = `Panic Roll ${total} (rolled ${die} plus ${state.stress} stress): ${effectText}`;
+      document.getElementById("diceResultBox").textContent = msg;
+      announce(msg);
+    }
+
+    function updateSummaryPreview() {
+      const totalWeight = state.gear.reduce((sum, item) => sum + item.weight, 0);
+      const maxWeight = state.attributes.strength * 2;
+      const lines = [
+        `Name: ${state.name || "Unnamed"} (${state.type})`,
+        `Career: ${state.career}${state.specialty ? " — " + state.specialty : ""}`,
+        `Attributes: Strength ${state.attributes.strength}, Agility ${state.attributes.agility}, Wits ${state.attributes.wits}, Empathy ${state.attributes.empathy}`,
+        `Status: Health ${state.health}/${getMaxHealth()}${state.health === 0 ? " (BROKEN)" : ""}, Stress ${state.stress}, Radiation ${state.radiation}`,
+        `Consumables: Air ${state.consumables.air}, Power ${state.consumables.power}, Food ${state.consumables.food}, Water ${state.consumables.water}`,
+        `Critical Injuries: ${state.criticalInjuries.join("; ") || "None"}`,
+        `Encumbrance: ${totalWeight} / ${maxWeight}`,
+        `Talents: ${state.talents.map(t => t.name).join(", ") || "None"}`,
+        `Gear: ${state.gear.map(g => g.name).join(", ") || "None"}`
+      ];
+      document.getElementById("summaryPreview").textContent = lines.join("\n");
+    }
+
+    function readFullSummary() {
+      updateSummaryPreview();
+      announce(document.getElementById("summaryPreview").textContent.replace(/\n/g, ". "));
+    }
+
+    function readSkillsSummary() {
+      const trained = SKILLS_CONFIG
+        .map(s => `${s.name} ${state.attributes[s.attr] + state.skills[s.id]} dice`)
+        .join(", ");
+      announce("Skill pools: " + trained);
+    }
+
+    // =========================================================
+    // 7. EXPORT / IMPORT / RESET
+    // =========================================================
+    function exportCharacter() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = (state.name ? state.name.toLowerCase().replace(/[^a-z0-9]+/g, "_") : "alien1e_character") + ".json";
+      a.click();
+      URL.revokeObjectURL(url);
+      announce("Character JSON downloaded.");
+    }
+
+    function importCharacter(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          pushUndo();
+          state = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+          state.attributes = Object.assign({}, DEFAULT_STATE.attributes, parsed.attributes || {});
+          state.consumables = Object.assign({}, DEFAULT_STATE.consumables, parsed.consumables || {});
+          state.skills = Object.assign({}, DEFAULT_STATE.skills, parsed.skills || {});
+          rollerState.stress = state.stress;
+          saveState();
+          renderAll();
+          announce("Character loaded from JSON.");
+        } catch (err) {
+          announce("Invalid JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetCharacter() {
+      pushUndo();
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      rollerState = { base: 4, stress: 0, lastBaseResults: [], lastStressResults: [] };
+      saveState();
+      renderAll();
+      announce("Character sheet reset to defaults.");
+    }
+
+    // =========================================================
+    // 8. RENDERING
+    // =========================================================
+    function buildStatusTrackersHTML() {
+      const maxHp = getMaxHealth();
+      const healthSub = state.health === 0
+        ? `<span class="broken-alert">BROKEN! (0 / ${maxHp}) — Roll Critical Injury</span>`
+        : `Current / Max: ${state.health} / ${maxHp}`;
+      const trackers = [
+        { key: "health", label: "Health (Damage Tracker)", sub: healthSub },
+        { key: "stress", label: "Stress Level", sub: state.type === "Android" ? "Androids stay at 0 Stress" : "Adds Stress Dice to rolls" },
+        { key: "radiation", label: "Radiation", sub: "Permanent & temporary rads" }
+      ];
+      return trackers.map(t => `
+        <div class="stepper-row">
+          <span class="stepper-label">${t.label}<span class="stepper-sub">${t.sub}</span></span>
+          <div class="stepper-controls">
+            <button type="button" class="action-btn" aria-label="Decrease ${t.label}" onclick="adjustTracker('${t.key}', -1)">-</button>
+            <span class="step-val">${state[t.key]}</span>
+            <button type="button" class="action-btn" aria-label="Increase ${t.label}" onclick="adjustTracker('${t.key}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderStep1() {
+      document.getElementById("charName").value = state.name;
+      document.getElementById("typeHumanBtn").classList.toggle("selected", state.type === "Human");
+      document.getElementById("typeAndroidBtn").classList.toggle("selected", state.type === "Android");
+      document.getElementById("careerSelect").value = state.career;
+      document.getElementById("specialtyNote").value = state.specialty;
+    }
+
+    function renderStep2() {
+      const dis = statsLocked ? "disabled" : "";
+      const attrs = [
+        { key: "strength", label: "Strength" },
+        { key: "agility", label: "Agility" },
+        { key: "wits", label: "Wits" },
+        { key: "empathy", label: "Empathy" }
+      ];
+      document.getElementById("attributesList").innerHTML = attrs.map(a => `
+        <div class="stepper-row">
+          <span class="stepper-label">${a.label}</span>
+          <div class="stepper-controls">
+            <button type="button" class="action-btn" ${dis} aria-label="Decrease ${a.label}" onclick="adjustAttr('${a.key}', -1)">-</button>
+            <span class="step-val">${state.attributes[a.key]}</span>
+            <button type="button" class="action-btn" ${dis} aria-label="Increase ${a.label}" onclick="adjustAttr('${a.key}', 1)">+</button>
+          </div>
+        </div>
+      `).join("") + `
+        <div class="stepper-row">
+          <span class="stepper-label">Max Health Modifier<span class="stepper-sub">Base = Strength (${state.attributes.strength}), Total Max = ${getMaxHealth()}</span></span>
+          <div class="stepper-controls">
+            <button type="button" class="action-btn" ${dis} aria-label="Decrease Max Health Modifier" onclick="adjustMaxHealthBonus(-1)">-</button>
+            <span class="step-val">${state.maxHealthBonus >= 0 ? "+" + state.maxHealthBonus : state.maxHealthBonus}</span>
+            <button type="button" class="action-btn" ${dis} aria-label="Increase Max Health Modifier" onclick="adjustMaxHealthBonus(1)">+</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("trackersList").innerHTML = buildStatusTrackersHTML();
+
+      document.getElementById("xpList").innerHTML = `
+        <div class="stepper-row">
+          <span class="stepper-label">Experience Points (XP)</span>
+          <div class="stepper-controls">
+            <button type="button" class="action-btn" aria-label="Decrease XP" onclick="adjustCounter('xp', -1)">-</button>
+            <span class="step-val">${state.xp || 0}</span>
+            <button type="button" class="action-btn" aria-label="Increase XP" onclick="adjustCounter('xp', 1)">+</button>
+          </div>
+        </div>
+        <div class="stepper-row">
+          <span class="stepper-label">Story Points</span>
+          <div class="stepper-controls">
+            <button type="button" class="action-btn" aria-label="Decrease Story Points" onclick="adjustCounter('storyPoints', -1)">-</button>
+            <span class="step-val">${state.storyPoints || 0}</span>
+            <button type="button" class="action-btn" aria-label="Increase Story Points" onclick="adjustCounter('storyPoints', 1)">+</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStep3() {
+      const dis = statsLocked ? "disabled" : "";
+      document.getElementById("skillsList").innerHTML = SKILLS_CONFIG.map(s => {
+        const attrVal = state.attributes[s.attr];
+        const skillVal = state.skills[s.id];
+        const totalPool = attrVal + skillVal;
+        const attrLabel = s.attr.charAt(0).toUpperCase() + s.attr.slice(1);
+        return `
+          <div class="stepper-row">
+            <span class="stepper-label">${s.name} (${attrLabel})<span class="stepper-sub">Total Pool: ${totalPool} dice</span></span>
+            <div class="stepper-controls">
+              <button type="button" class="action-btn" ${dis} aria-label="Decrease ${s.name}" onclick="adjustSkill('${s.id}', -1)">-</button>
+              <span class="step-val">${skillVal}</span>
+              <button type="button" class="action-btn" ${dis} aria-label="Increase ${s.name}" onclick="adjustSkill('${s.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderStep4() {
+      const container = document.getElementById("talentsContainer");
+      if (state.talents.length === 0) {
+        container.innerHTML = "No talents added yet.";
+        return;
+      }
+      container.innerHTML = state.talents.map((t, i) => `
+        <div class="list-item">
+          <div>
+            <strong>${t.name}</strong>
+            ${t.note ? `<div style="color:var(--accent); font-size:0.95rem;">${t.note}</div>` : ""}
+          </div>
+          <button type="button" class="action-btn" aria-label="Remove ${t.name}" onclick="removeTalent(${i})">Remove</button>
+        </div>
+      `).join("");
+    }
+
+    function renderStep5() {
+      const totalWeight = state.gear.reduce((sum, item) => sum + item.weight, 0);
+      const maxWeight = state.attributes.strength * 2;
+      const encStatus = totalWeight > maxWeight ? "OVER ENCUMBERED!" : "Within Limit";
+      document.getElementById("encumbranceSummary").textContent =
+        `Encumbrance: ${totalWeight} / ${maxWeight} (${encStatus})`;
+
+      const container = document.getElementById("gearContainer");
+      if (state.gear.length === 0) {
+        container.innerHTML = "No gear added yet.";
+        return;
+      }
+      container.innerHTML = state.gear.map((g, i) => `
+        <div class="list-item">
+          <div>
+            <strong>${g.name}</strong> (Weight: ${g.weight})
+            ${g.note ? `<div style="color:var(--accent); font-size:0.95rem;">${g.note}</div>` : ""}
+          </div>
+          <button type="button" class="action-btn" aria-label="Remove ${g.name}" onclick="removeGear(${i})">Remove</button>
+        </div>
+      `).join("");
+    }
+
+    function renderStep6() {
+      document.getElementById("agendaInput").value = state.agenda;
+      document.getElementById("buddyInput").value = state.buddy;
+      document.getElementById("rivalInput").value = state.rival;
+      document.getElementById("sigItemInput").value = state.signatureItem;
+    }
+
+    function renderPlayTab() {
+      document.getElementById("playTrackersList").innerHTML = buildStatusTrackersHTML();
+
+      const critContainer = document.getElementById("critContainer");
+      if (!state.criticalInjuries || state.criticalInjuries.length === 0) {
+        critContainer.innerHTML = "No critical injuries.";
+      } else {
+        critContainer.innerHTML = state.criticalInjuries.map((c, i) => `
+          <div class="list-item">
+            <div><strong>${c}</strong></div>
+            <button type="button" class="action-btn" aria-label="Remove injury ${c}" onclick="removeCriticalInjury(${i})">Heal</button>
+          </div>
+        `).join("");
+      }
+
+      const items = [
+        { key: "air", label: "Air" },
+        { key: "power", label: "Power" },
+        { key: "food", label: "Food" },
+        { key: "water", label: "Water" }
+      ];
+      document.getElementById("consumablesList").innerHTML = items.map(c => `
+        <div class="stepper-row">
+          <span class="stepper-label">${c.label} Supply</span>
+          <div class="stepper-controls">
+            <button type="button" class="action-btn" aria-label="Decrease ${c.label}" onclick="adjustConsumable('${c.key}', -1)">-</button>
+            <span class="step-val">${state.consumables[c.key]}</span>
+            <button type="button" class="action-btn" aria-label="Increase ${c.label}" onclick="adjustConsumable('${c.key}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderRollerSkillDropdown() {
+      const sel = document.getElementById("rollSkillSelect");
+      sel.innerHTML = '<option value="">-- Custom Dice Count --</option>' +
+        SKILLS_CONFIG.map(s => {
+          const pool = state.attributes[s.attr] + state.skills[s.id];
+          return `<option value="${s.id}">${s.name} (${pool} Base Dice)</option>`;
+        }).join("");
+    }
+
+    function renderOtherSheets() {
+      document.getElementById("otherSheetsList").innerHTML = OTHER_SHEETS.map(sheet => `
+        <a class="sheet-link-btn" href="${sheet.url}" onfocus="announce('${sheet.title}')">
+          ${sheet.title}
+          <span>${sheet.subtitle}</span>
+        </a>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderStep1();
+      renderStep2();
+      renderStep3();
+      renderStep4();
+      renderStep5();
+      renderStep6();
+      renderPlayTab();
+      renderRollerSkillDropdown();
+      renderOtherSheets();
+      updateRollerDisplay();
+      updateSummaryPreview();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
